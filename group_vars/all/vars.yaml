@@ -100,10 +100,12 @@ brc_playbook_dir: /home/brc-admin/brc-analytics-playbook
 api_log_level: INFO
 api_rate_limit_requests: 100
 api_rate_limit_window: 60
-# Job submission is throttled separately from ordinary API traffic. One kmindex
-# query occupies a 96-core Vista node for up to 48h, so the ceiling that matters
-# is submissions per user, not request volume. Backend defaults are 5/3600s.
-api_submit_rate_limit_requests: 5
+# Job submission is throttled separately from ordinary API traffic. Searches
+# themselves are short (p90 about 2 min, 11-30), so this guards the shared
+# Galaxy service account's quota and queue rather than compute. Per hour: per
+# IP when anonymous, per account when signed in. Backend defaults are 5 and 20.
+api_submit_rate_limit_requests: 20
+api_submit_rate_limit_user_requests: 60
 api_submit_rate_limit_window: 3600
 # Proxies uvicorn may take X-Forwarded-For from. Host nginx reaches the backend
 # through Docker's port publishing, so every request arrives from the bridge
