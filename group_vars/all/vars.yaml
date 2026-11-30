@@ -105,6 +105,13 @@ api_rate_limit_window: 60
 # is submissions per user, not request volume. Backend defaults are 5/3600s.
 api_submit_rate_limit_requests: 5
 api_submit_rate_limit_window: 3600
+# Proxies uvicorn may take X-Forwarded-For from. Host nginx reaches the backend
+# through Docker's port publishing, so every request arrives from the bridge
+# gateway; without this the backend sees that one address for every visitor,
+# and all of them share one rate-limit budget. Listing only Docker's ranges (not
+# "*") makes uvicorn walk the header from the right and stop at the address
+# nginx appended, so a visitor can't pick their own IP by sending the header.
+api_forwarded_allow_ips: "127.0.0.1,172.16.0.0/12,192.168.0.0/16"
 
 # Sentry error tracking (DSN set per-environment)
 sentry_dsn: ""
