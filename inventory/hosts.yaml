@@ -59,6 +59,9 @@ all:
               partner_api_sunset: "2027-03-31"
               partner_submit_rate_limit: 1000
               partner_rate_limit: 3000
+              # Logan email notifications (#2058); the key is send-only.
+              resend_api_key: "{{ vault_resend_api_key }}"
+              notify_result_urls: "https://brc-analytics.org/logan-search?job=,https://logan.brc-analytics.org/results?job="
             - name: ga2-prod
               domain: genomeark2.org
               branch: production
@@ -162,6 +165,10 @@ all:
               # jobs, and evicting an aggregate only costs a re-merge.
               partner_submit_rate_limit: 1000
               partner_rate_limit: 3000
+              # Logan email notifications (#2058); the key is send-only.
+              resend_api_key: "{{ vault_resend_api_key }}"
+              notify_result_urls: "https://dev.brc-analytics.org/logan-search?job=,https://logan.dev.brc-analytics.org/results?job="
+              notify_from: "Logan Search (dev) <noreply@galaxyproject.org>"
             # Logan Search site preview. Frontend only: it has its own checkout
             # of main, but no containers of its own -- nginx sends its /api/v1
             # to brc-dev's backend, so backend_port is brc-dev's port, not a new
