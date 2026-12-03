@@ -175,7 +175,8 @@ brc_galaxy_api_key: ""
 # search finishes, sent through Resend. Off unless an environment sets both
 # resend_api_key (a send-only key, from vault) and notify_result_urls -- the
 # results-link prefix per site the searches come from, first one the fallback.
-# They also need the app database, so only environments with keycloak get them.
+# Searchers don't need to sign in, but the requests are stored in the app
+# database, which is only provisioned alongside keycloak.
 brc_notify_from: "Logan Search <noreply@galaxyproject.org>"
 
 # SRA-DuckDB mirror. The Logan/kmindex result join reads run metadata out of a
