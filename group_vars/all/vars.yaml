@@ -174,7 +174,9 @@ brc_galaxy_api_key: ""
 # Logan email notifications (brc-analytics #2058): one email when an anonymous
 # search finishes, sent through Resend. Off unless an environment sets both
 # resend_api_key (a send-only key, from vault) and notify_result_urls -- the
-# results-link prefix per site the searches come from, first one the fallback.
+# results-link prefix, one per site searches come from with the first as the
+# fallback. Ours list only the Logan site, so every email links there wherever
+# the search was sent from.
 # Searchers don't need to sign in, but the requests are stored in the app
 # database, which is only provisioned alongside keycloak.
 brc_notify_from: "Logan Search <noreply@galaxyproject.org>"
