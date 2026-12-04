@@ -61,7 +61,7 @@ all:
               partner_rate_limit: 3000
               # Logan email notifications (#2058); the key is send-only.
               resend_api_key: "{{ vault_resend_api_key }}"
-              notify_result_urls: "https://brc-analytics.org/logan-search?job=,https://logan.brc-analytics.org/results?job="
+              notify_result_urls: "https://logan.brc-analytics.org/results?job="
             - name: ga2-prod
               domain: genomeark2.org
               branch: production
@@ -167,7 +167,7 @@ all:
               partner_rate_limit: 3000
               # Logan email notifications (#2058); the key is send-only.
               resend_api_key: "{{ vault_resend_api_key }}"
-              notify_result_urls: "https://dev.brc-analytics.org/logan-search?job=,https://logan.dev.brc-analytics.org/results?job="
+              notify_result_urls: "https://logan.dev.brc-analytics.org/results?job="
               notify_from: "Logan Search (dev) <noreply@galaxyproject.org>"
             # Logan Search site preview. Frontend only: it has its own checkout
             # of main, but no containers of its own -- nginx sends its /api/v1
