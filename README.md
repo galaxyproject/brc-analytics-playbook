@@ -114,7 +114,7 @@ brc-analytics-playbook/
 
 Run once on a fresh VM to install:
 - Docker and docker-compose plugin
-- Node.js v20 (for catalog builds)
+- Node.js 26, from NodeSource (for catalog and frontend builds; the major is `nodejs_version`)
 - Certbot (for SSL)
 - Service user (`brc-analytics`)
 - Deployment directory (`/opt/brc-analytics`)

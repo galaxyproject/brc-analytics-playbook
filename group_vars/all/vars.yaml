@@ -29,8 +29,10 @@ docker_compose_project: brc-analytics
 brc_swap_size_mb: 4096
 brc_swappiness: 10
 
-# Node.js version for catalog builds
-nodejs_version: "22"
+# Node.js major for the catalog and frontend builds. Keep it on the major in
+# the app's .nvmrc: the app's .npmrc sets engine-strict, so npm ci fails on any
+# other major. Rerun make bootstrap after changing it to upgrade the host.
+nodejs_version: "26"
 
 # Node heap (MB) for the Next.js static export. The catalog is ~120k+ static
 # pages, and the export worker OOMs at the default heap on a build this large.
