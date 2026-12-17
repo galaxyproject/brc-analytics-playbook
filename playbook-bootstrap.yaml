@@ -1,5 +1,6 @@
 # Bootstrap Playbook - Initial system setup
-# Run once on a fresh VM to prepare for deployment
+# Run once on a fresh VM to prepare for deployment, and again after changing
+# nodejs_version to move the host to that Node.js major
 #
 # Usage: make bootstrap-dev  (or bootstrap-prod)
 ---
@@ -168,30 +169,49 @@
       changed_when: false
 
     # Node.js installation (for catalog builds)
+    # Rerun the NodeSource setup whenever its repo points at another major than
+    # nodejs_version, so changing that var moves an existing host to the new
+    # major. The setup script removes the old repo files itself.
     - name: Install NodeSource repository (RHEL-based)
       ansible.builtin.shell: |
-        curl -fsSL https://rpm.nodesource.com/setup_{{ nodejs_version }}.x | bash -
+        set -o pipefail
+        if grep -qs 'pub_{{ nodejs_version }}\.x/' /etc/yum.repos.d/nodesource-nodejs.repo; then
+          echo unchanged
+        else
+          curl -fsSL https://rpm.nodesource.com/setup_{{ nodejs_version }}.x | bash -
+        fi
       args:
-        creates: /etc/yum.repos.d/nodesource-el9.repo
+        executable: /bin/bash
+      register: nodesource_repo_rhel
+      changed_when: "'unchanged' not in nodesource_repo_rhel.stdout_lines"
       when: ansible_os_family == "RedHat"
 
+    # latest, not present: present leaves an installed older major in place.
     - name: Install Node.js (RHEL-based)
       ansible.builtin.dnf:
         name: nodejs
-        state: present
+        state: latest
+        update_cache: true
       when: ansible_os_family == "RedHat"
 
     - name: Install NodeSource repository (Debian-based)
       ansible.builtin.shell: |
-        curl -fsSL https://deb.nodesource.com/setup_{{ nodejs_version }}.x | bash -
+        set -o pipefail
+        if grep -qs 'node_{{ nodejs_version }}\.x' /etc/apt/sources.list.d/nodesource.sources; then
+          echo unchanged
+        else
+          curl -fsSL https://deb.nodesource.com/setup_{{ nodejs_version }}.x | bash -
+        fi
       args:
-        creates: /etc/apt/sources.list.d/nodesource.list
+        executable: /bin/bash
+      register: nodesource_repo_deb
+      changed_when: "'unchanged' not in nodesource_repo_deb.stdout_lines"
       when: ansible_os_family == "Debian"
 
     - name: Install Node.js (Debian-based)
       ansible.builtin.apt:
         name: nodejs
-        state: present
+        state: latest
         update_cache: true
       when: ansible_os_family == "Debian"
 
